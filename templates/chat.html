@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="chat-app">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h3>ChatAi 3.1</h3>
+            <button id="new-chat" class="btn-icon" title="Nueva conversación">
+                <i class="fas fa-plus"></i>
+            </button>
+        </div>
+        <div class="conversation-list">
+            {% for conv in conversations %}
+            <div class="conversation-item" data-id="{{ conv.id }}">
+                <span class="conversation-title">{{ conv.title }}</span>
+                <button class="btn-icon delete-conv" title="Eliminar">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="user-info">
+            <span>{{ username }}</span>
+            <a href="{{ url_for('logout') }}" class="btn-icon" title="Cerrar sesión">
+                <i class="fas fa-sign-out-alt"></i>
+            </a>
+        </div>
+    </aside>
+    
+    <main class="chat-main">
+        <main class="chat-main">
+            <div class="chat-header">
+                
+                <button class="btn-icon header-menu-btn" title="Menú">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <div class="chat-container" id="chat-container">
+                <!-- Mensajes -->
+            </div>
+    ...
+</main>
+        
+        <div class="input-area">
+            <div class="file-upload">
+                <label for="file-input" class="btn-icon" title="Subir archivo">
+                    <i class="fas fa-paperclip"></i>
+                </label>
+                <input id="file-input" type="file" accept=".pdf,.docx,.txt,.odt" multiple style="display: none;">
+            </div>
+            <div class="text-input">
+                <textarea id="user-input" placeholder="Escribe tu mensaje..." rows="1"></textarea>
+                <button id="send-btn" class="btn-icon" title="Enviar">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+    
+    <div class="file-preview" id="file-preview">
+        <!-- Vista previa de archivos se mostrará aquí -->
+    </div>
+</div>
+
+<div class="modal" id="export-modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h3>Exportar Conversación</h3>
+        <div class="export-options">
+            <button id="export-txt" class="btn">Exportar como TXT</button>
+            <button id="export-json" class="btn">Exportar como JSON</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

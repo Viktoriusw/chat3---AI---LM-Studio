@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatAi 3.1</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        {% if session['user_id'] %}
+            {% set is_admin = false %}
+            {% if session['username'] == 'admin' %}
+                {% set is_admin = true %}
+            {% endif %}
+            <nav class="navbar">
+                <div class="navbar-container">
+                    <a href="/chat" class="navbar-brand">ChatAi 3.1</a>
+                    <div class="navbar-links">
+                        {% if is_admin %}
+                        <a href="/admin">Gestión de usuarios</a>
+                        {% endif %}
+                        <a href="/chat">Chat</a>
+                        <button class="theme-toggle" title="Cambiar tema">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        <a href="/logout">Cerrar sesión</a>
+                    </div>
+                </div>
+            </nav>
+            <style>
+            .navbar { position: fixed; top: 0; left: 0; width: 100vw; background: #6c5ce7; color: #fff; z-index: 10000; box-shadow: 0 2px 8px rgba(44,44,84,0.08); }
+            .navbar-container { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; height: 56px; }
+            .navbar-brand { color: #fff; font-weight: bold; font-size: 1.2em; text-decoration: none; letter-spacing: 1px; }
+            .navbar-links a { color: #fff; text-decoration: none; margin-left: 24px; font-size: 1em; transition: color 0.2s; }
+            .navbar-links a:hover { color: #a29bfe; }
+            body { padding-top: 56px !important; }
+            @media (max-width: 600px) {
+                .navbar-container { flex-direction: column; align-items: flex-start; height: auto; padding: 0 10px; }
+                .navbar-links a { margin-left: 12px; font-size: 0.98em; }
+                body { padding-top: 64px !important; }
+            }
+            </style>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
